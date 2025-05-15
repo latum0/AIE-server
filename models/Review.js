@@ -1,19 +1,31 @@
+// models/Review.js
 import mongoose from "mongoose";
+const { Schema, model } = mongoose;
 
-const ReviewSchema = new mongoose.Schema({
-  userId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User",
-    required: true,
+const reviewSchema = new Schema(
+  {
+    freelancerId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+    clientId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+    rating: {
+      type: Number,
+      required: true,
+      min: 1,
+      max: 5,
+    },
+    comment: {
+      type: String,
+      required: true,
+    },
   },
-  reviewerName: String,
-  country: String,
-  comment: String,
-  rating: Number,
-  date: String,
-  service: String,
-  price: String,
-  duration: String,
-});
+  { timestamps: true } // Automatically adds createdAt and updatedAt fields.
+);
 
-export default mongoose.model("Review", ReviewSchema);
+export default model("Review", reviewSchema);

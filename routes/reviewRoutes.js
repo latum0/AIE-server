@@ -1,16 +1,20 @@
+// routes/reviewRoutes.js
 import express from "express";
-import Review from "../models/Review.js";
+import { createReview, getReviewsForFreelancer, updateReview, deleteReview } from "../controllers/reviewController.js";
+import { auth } from "../middlewares/auth.js"; // Authentication middleware
 
 const router = express.Router();
 
-// Get all reviews
-router.get("/api/reviews", async (req, res) => {
-  try {
-    const reviews = await Review.find().populate('userId', 'name');
-    res.json(reviews);
-  } catch (err) {
-    res.status(500).json({ error: "Failed to fetch reviews" });
-  }
-});
+// Submit a new review (client must be logged in)
+router.post("/", auth, createReview);
+
+// Retrieve reviews for a specific freelancer (public or optional auth)
+router.get("/:freelancerId", getReviewsForFreelancer);
+
+// Update an existing review (only the client who submitted can update)
+router.put("/:reviewId", auth, updateReview);
+
+// Delete a review (only the client who submitted can delete)
+router.delete("/:reviewId", auth, deleteReview);
 
 export default router;

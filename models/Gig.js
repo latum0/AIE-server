@@ -8,7 +8,7 @@ const GigSchema = new mongoose.Schema({
     required: true,
   },
   title: String,
-  image: String,
+  image: { type: String },
   price: String,
   rating: Number,
 });

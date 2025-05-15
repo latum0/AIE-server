@@ -10,6 +10,7 @@ import {
   searchGigs
 } from "../controllers/gigController.js";
 import { auth } from "../middlewares/auth.js";
+import parser from "../config/upload.js";
 
 const router = express.Router();
 
@@ -23,5 +24,6 @@ router.get("/freelancer/:freelancerId", getGigsByFreelancer);
 router.get("/search", searchGigs);
 router.get("/", getGigs);
 router.get("/:id", getGig);
+router.post("/", auth, parser.single("image"), createGig);
 
 export default router;

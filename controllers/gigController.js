@@ -4,15 +4,22 @@ import Gig from "../models/Gig.js";
 // 1. Create a new gig (protected: only authenticated users can create gigs)
 export const createGig = async (req, res) => {
   try {
-    // You can automatically assign userId from the token (i.e., logged-in user)
-    const newGig = new Gig({ ...req.body, userId: req.user._id });
+    // req.file contains information returned by Cloudinary (if an image was uploaded)
+    const imageUrl = req.file ? req.file.path : null; // Cloudinary returns the secure URL in req.file.path
+
+    // Create new Gig including the image URL
+    const newGig = new Gig({ 
+      ...req.body, 
+      userId: req.user._id,
+      image: imageUrl,
+    });
+
     const savedGig = await newGig.save();
     res.status(201).json(savedGig);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 };
-
 // 2. Update an existing gig (protected: only gig owner or admin can update)
 export const updateGig = async (req, res) => {
   try {
@@ -57,12 +64,12 @@ export const deleteGig = async (req, res) => {
 export const getGig = async (req, res) => {
   try {
     const gig = await Gig.findById(req.params.id);
+    if (!gig) return res.status(404).json({ message: "Gig not found" });
     res.status(200).json(gig);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 };
-
 // 5. Get all gigs (basic filtering; public endpoint)
 export const getGigs = async (req, res) => {
   try {
