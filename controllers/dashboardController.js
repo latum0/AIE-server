@@ -5,6 +5,13 @@ import User from "../models/User.js";
 
 // GET /api/dashboard/freelancer
 // Retrieves dashboard analytics for a freelancer
+
+/**
+ * for freelancer
+ *  "totalOrders": 0,
+    "totalRevenue": 0,
+    "recentOrders": []
+*/
 export const getFreelancerDashboard = async (req, res) => {
   try {
     const freelancerId = req.user._id;
@@ -36,6 +43,12 @@ export const getFreelancerDashboard = async (req, res) => {
 
 // GET /api/dashboard/admin
 // Retrieves dashboard analytics for administrators
+/**
+ * for admin
+ *  "totalOrders": 0,
+    "totalRevenue": 0,
+    "recentOrders": []
+*/
 export const getAdminDashboard = async (req, res) => {
   try {
     // Total transactions: count of all paid invoices.
