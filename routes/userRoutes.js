@@ -17,6 +17,8 @@ router.put('/:id', auth, updateUserStatus);
 
 // DELETE /api/users/:id – Delete a user account (admin action)
 router.delete('/:id', auth, deleteUser);
+// GET /api/users/:id – Retrieve a specific user by ID
+router.get('/:id', getUserProfile);
 
 // GET /api/users – Retrieve all users (admin view)
 router.get('/', auth, getAllUsers);

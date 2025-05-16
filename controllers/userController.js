@@ -57,13 +57,15 @@ export const loginUser = async (req, res) => {
 // GET /profile (Get User Profile)
 export const getUserProfile = async (req, res) => {
   try {
-    const user = await User.findById(req.user._id).select('-passwordHash');
-    if (!user) return res.status(404).json({ message: 'User not found' });
+    const user = await User.findById(req.params.id).select('name'); // Sélectionne uniquement le nom
+    if (!user) return res.status(404).json({ message: 'Utilisateur non trouvé' });
+
     res.json(user);
   } catch (error) {
-    res.status(500).json({ message: 'Server error', error: error.message || error });
+    res.status(500).json({ message: error.message });
   }
 };
+
 
 // GET /clients
 export const getAllUsers = async (req, res) => {
