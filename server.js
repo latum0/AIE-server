@@ -1,15 +1,18 @@
-import express from 'express';
+// server.js (or app.js)
 import dotenv from 'dotenv';
+dotenv.config(); // Load environment variables immediately!
+
+import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import session from 'express-session';
-import passport from './config/passport.js'; // New: Import Passport
+import passport from './config/passport.js'; // Import Passport configuration
 
 import connectDB from './config/db.js';
 
 // Import routes
 import authRoutes from './routes/authRoutes.js';
-import googleAuthRoutes from './routes/googleAuthRoutes.js'; // New: Google OAuth routes
+import googleAuthRoutes from './routes/googleAuthRoutes.js'; // Google OAuth routes
 import userRoutes from './routes/userRoutes.js';
 import gigRoutes from './routes/gigRoutes.js';
 import orderRoutes from "./routes/orderRoutes.js";
@@ -20,7 +23,13 @@ import dashboardRoutes from "./routes/dashboardRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import reviewRoutes from "./routes/reviewRoutes.js";
 
-dotenv.config();
+// **********************************************
+// IMPORTANT: If you're using Cloudinary with CLOUDINARY_URL,
+// ensure that your .env file contains:
+// CLOUDINARY_URL=cloudinary://API_KEY:API_SECRET@CLOUD_NAME
+// The Cloudinary configuration file (e.g., src/config/cloudinary.js) 
+// will automatically pick up these details via cloudinary.config().
+// **********************************************
 
 const app = express();
 
@@ -46,7 +55,6 @@ app.use(passport.initialize());
 app.use(passport.session());
 
 // Mount routes
-// Authentication routes, including Google social auth (they share the same base path).
 app.use('/api/auth', authRoutes);
 app.use('/api/auth', googleAuthRoutes);
 app.use('/api/users', userRoutes);
