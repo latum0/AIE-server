@@ -3,11 +3,12 @@ import Gig from "../models/Gig.js";
 // 1. Create a new gig (protected: only authenticated users can create gigs)
 export const createGig = async (req, res) => {
   try {
-    if (!req.files || req.files.length < 1) {
-      return res.status(400).json({ message: "At least one image is required" });
-    }
-
-    const imagesArray = req.files.map(file => file.path);
+    // Instead of rejecting when no files are uploaded,
+    // we assign an empty array in that case.
+    const imagesArray =
+      req.files && req.files.length > 0
+        ? req.files.map(file => file.path)
+        : [];
 
     const gigData = {
       ...req.body,
@@ -15,6 +16,7 @@ export const createGig = async (req, res) => {
       images: imagesArray,
     };
 
+    // If packages come as a string, parse it
     if (gigData.packages && typeof gigData.packages === "string") {
       gigData.packages = JSON.parse(gigData.packages);
     }

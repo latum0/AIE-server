@@ -1,10 +1,11 @@
 import mongoose from "mongoose";
 
-// Define the package schema for basic, standard, and premium tiers
+// Define the package schema for basic, standard, and premium tiers.
+// We now make fields optional and provide defaults.
 const PackageSchema = new mongoose.Schema({
-  price: { type: Number, required: true },
-  description: { type: String, required: true },
-  includedServices: [{ type: String, required: true }]
+  price: { type: Number, required: false, default: 0 },
+  description: { type: String, required: false, default: "" },
+  includedServices: { type: [String], required: false, default: [] }
 });
 
 const GigSchema = new mongoose.Schema(
@@ -15,19 +16,32 @@ const GigSchema = new mongoose.Schema(
       required: true,
     },
     title: { type: String, required: true },
-    // Added a general description field for the gig
-    description: { type: String, required: true },
-    // Changed from a single image to an array of images; at least one image is required
+    // Description is now optional.
+    description: { type: String, required: false, default: "" },
+    // images are no longer required and default to an empty array.
     images: {
       type: [String],
-      required: true,
+      required: false,
+      default: []
     },
     rating: { type: Number, default: 0 },
-    // Each gig has three distinct packages: basic, standard, and premium
+    // Each gig has three distinct packages: basic, standard, and premium.
     packages: {
-      basic: { type: PackageSchema, required: true },
-      standard: { type: PackageSchema, required: true },
-      premium: { type: PackageSchema, required: true },
+      basic: {
+        type: PackageSchema,
+        required: false,
+        default: { price: 0, description: "", includedServices: [] }
+      },
+      standard: {
+        type: PackageSchema,
+        required: false,
+        default: { price: 0, description: "", includedServices: [] }
+      },
+      premium: {
+        type: PackageSchema,
+        required: false,
+        default: { price: 0, description: "", includedServices: [] }
+      },
     },
   },
   { timestamps: true }

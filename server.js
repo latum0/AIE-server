@@ -22,6 +22,7 @@ import invoiceRoutes from "./routes/invoiceRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import reviewRoutes from "./routes/reviewRoutes.js";
+import uploadRoutes from './routes/uploadRoutes.js';
 
 // **********************************************
 // IMPORTANT: If you're using Cloudinary with CLOUDINARY_URL,
@@ -59,6 +60,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/auth', googleAuthRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/gigs', gigRoutes);
+app.use('/api/upload', uploadRoutes);
 app.use("/api/orders", orderRoutes);
 app.use('/api/messages', messageRoutes);
 app.use("/api/payments", paymentRoutes);

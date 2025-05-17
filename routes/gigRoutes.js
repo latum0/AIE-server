@@ -1,5 +1,5 @@
-// src/routes/gigRoutes.js
 import express from "express";
+import multer from "multer";
 import {
   createGig,
   updateGig,
@@ -13,10 +13,13 @@ import { auth } from "../middlewares/auth.js";
 
 const router = express.Router();
 
-// Protected endpoints (require an authenticated user)
-// Notice that we've removed the parser middleware because image uploads are now handled separately.
-router.post("/", auth, createGig);
-router.put("/:id", auth, updateGig);
+// Create a simple multer instance. You can later configure storage if needed.
+const upload = multer();
+
+// Attach multer middleware to parse multipart/form-data on this route
+router.post("/", auth, upload.any(), createGig);
+
+router.put("/:id", auth, upload.any(), updateGig);
 router.delete("/:id", auth, deleteGig);
 
 // Public endpoints
