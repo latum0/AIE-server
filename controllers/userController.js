@@ -5,7 +5,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'supersecret';
+const JWT_SECRET = process.env.JWT_SECRET ;
 
 // Generate token using same payload format.
 const generateAuthToken = (user) => {
@@ -57,7 +57,7 @@ export const loginUser = async (req, res) => {
 // GET /profile (Get User Profile)
 export const getUserProfile = async (req, res) => {
   try {
-    const user = await User.findById(req.params.id).select('name'); // Sélectionne uniquement le nom
+    const user = await User.findById(req.params.id); // Retrieve full user object
     if (!user) return res.status(404).json({ message: 'Utilisateur non trouvé' });
 
     res.json(user);
@@ -65,6 +65,7 @@ export const getUserProfile = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
 
 
 // GET /clients

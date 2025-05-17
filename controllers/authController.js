@@ -32,12 +32,12 @@ export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
     const user = await User.findOne({ email });
-    
-    if (!user) 
+
+    if (!user)
       return res.status(400).json({ message: "Invalid credentials" });
-    
+
     const isMatch = await bcrypt.compare(password, user.passwordHash);
-    if (!isMatch) 
+    if (!isMatch)
       return res.status(400).json({ message: "Invalid credentials" });
 
     const payload = { user: { id: user._id, role: user.role } };
@@ -56,8 +56,16 @@ export const login = async (req, res) => {
     });
   }
 };
+export const getCurrentUser = async (req, res) => {
+  try {
+    // ✅ Access authenticated user ID from `req.user`
+    const user = await User.findById(req.user._id).select("-passwordHash"); // Exclude sensitive data
 
-export const logout = async (req, res) => {
-  res.clearCookie("token");
-  res.json({ message: "Logged out successfully" });
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    res.json(user);
+  } catch (error) {
+    console.error("❌ Error fetching user:", error);
+    res.status(500).json({ message: "Internal Server Error" });
+  }
 };

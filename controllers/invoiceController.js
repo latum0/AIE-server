@@ -49,3 +49,22 @@ export const generateInvoice = async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 };
+// Add to invoiceController.js
+export const createInvoice = async (req, res) => {
+  try {
+    const { orderId, buyerId, sellerId, amount } = req.body;
+
+    const invoice = new Invoice({
+      orderId,
+      buyerId,
+      sellerId,
+      amount,
+      status: "pending", // Default status for new invoices
+    });
+
+    const savedInvoice = await invoice.save();
+    res.status(201).json(savedInvoice);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};

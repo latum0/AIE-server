@@ -1,7 +1,5 @@
 import mongoose from "mongoose";
 
-// Define the package schema for basic, standard, and premium tiers.
-// We now make fields optional and provide defaults.
 const PackageSchema = new mongoose.Schema({
   price: { type: Number, required: false, default: 0 },
   description: { type: String, required: false, default: "" },
@@ -16,6 +14,7 @@ const GigSchema = new mongoose.Schema(
       required: true,
     },
     title: { type: String, required: true },
+    description: { type: String, required: true },
     // Description is now optional.
     description: { type: String, required: false, default: "" },
     // Adding a category field.
@@ -27,7 +26,6 @@ const GigSchema = new mongoose.Schema(
       default: []
     },
     rating: { type: Number, default: 0 },
-    // Each gig has three distinct packages: basic, standard, and premium.
     packages: {
       basic: {
         type: PackageSchema,
@@ -45,6 +43,7 @@ const GigSchema = new mongoose.Schema(
         default: { price: 0, description: "", includedServices: [] }
       },
     },
+    categorie: { type: String, required: true }, // 🔹 Ajout de la catégorie
   },
   { timestamps: true }
 );
