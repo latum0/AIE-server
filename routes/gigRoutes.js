@@ -28,6 +28,6 @@ router.get("/freelancer/:freelancerId", getGigsByFreelancer);
 router.get("/search", searchGigs);
 router.get("/", getGigs);
 router.get("/:id", getGig);
-router.get("/categories/search", auth, searchCategories);
+router.get("/categories/search", searchCategories);
 
 export default router;
