@@ -18,6 +18,8 @@ const GigSchema = new mongoose.Schema(
     title: { type: String, required: true },
     // Description is now optional.
     description: { type: String, required: false, default: "" },
+    // Adding a category field.
+    category: { type: String, required: false, default: "" },
     // images are no longer required and default to an empty array.
     images: {
       type: [String],

@@ -3,12 +3,19 @@ import Gig from "../models/Gig.js";
 // 1. Create a new gig (protected: only authenticated users can create gigs)
 export const createGig = async (req, res) => {
   try {
-    // Instead of rejecting when no files are uploaded,
-    // we assign an empty array in that case.
-    const imagesArray =
-      req.files && req.files.length > 0
-        ? req.files.map(file => file.path)
-        : [];
+    // Determine the images to use.
+    let imagesArray = [];
+    if (req.files && req.files.length > 0) {
+      imagesArray = req.files.map(file => file.path);
+    } else if (req.body.images) { 
+      // If images are sent in the JSON payload, make sure it’s an array.
+      imagesArray = typeof req.body.images === "string"
+        ? JSON.parse(req.body.images)
+        : req.body.images;
+    } else if (req.body.image) {
+      // For a single image (if provided under a different key)
+      imagesArray = typeof req.body.image === "string" ? [req.body.image] : req.body.image;
+    }
 
     const gigData = {
       ...req.body,
@@ -16,7 +23,6 @@ export const createGig = async (req, res) => {
       images: imagesArray,
     };
 
-    // If packages come as a string, parse it
     if (gigData.packages && typeof gigData.packages === "string") {
       gigData.packages = JSON.parse(gigData.packages);
     }
@@ -28,6 +34,29 @@ export const createGig = async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 };
+
+
+export const searchCategories = async (req, res) => {
+  try {
+    const { query } = req.query;
+    let categories;
+
+    if (query) {
+      // Create a case-insensitive regex based on the query
+      const regex = new RegExp(query, "i");
+      // Use the proper field "categorie"
+      categories = await Gig.distinct("categorie", { categorie: { $regex: regex } });
+    } else {
+      // If no query, return all distinct "categorie" values
+      categories = await Gig.distinct("categorie");
+    }
+
+    res.status(200).json(categories);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
 
 // 2. Update an existing gig
 export const updateGig = async (req, res) => {

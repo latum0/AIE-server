@@ -16,13 +16,37 @@ const OrderSchema = new mongoose.Schema({
     ref: "User",
     required: true,
   },
-  price: { type: Number, required: true },
+  price: { 
+    type: Number, 
+    required: true 
+  },
   status: {
     type: String,
-    enum: ["pending", "in-progress", "completed", "cancelled"],
+    enum: ["pending" , "accepted" ,  "in-progress", "completed", "cancelled"],
     default: "pending",
   },
-  createdAt: { type: Date, default: Date.now },
+  // Added fields for front end display:
+  clientName: {
+    type: String,
+    required: true,
+  },
+  clientEmail: {
+    type: String,
+    required: true,
+  },
+  serviceTitle: {
+    type: String,
+    required: true,
+  },
+  serviceCategory: {
+    type: String,
+    // Not all gigs may have a category; you may leave it optional.
+    required: false,
+  },
+  createdAt: { 
+    type: Date, 
+    default: Date.now 
+  },
 });
 
 const Order = mongoose.model("Order", OrderSchema);

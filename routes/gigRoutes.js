@@ -8,6 +8,7 @@ import {
   getGigs,
   getGigsByFreelancer,
   searchGigs,
+  searchCategories
 } from "../controllers/gigController.js";
 import { auth } from "../middlewares/auth.js";
 
@@ -27,5 +28,6 @@ router.get("/freelancer/:freelancerId", getGigsByFreelancer);
 router.get("/search", searchGigs);
 router.get("/", getGigs);
 router.get("/:id", getGig);
+router.get("/categories/search", auth, searchCategories);
 
 export default router;

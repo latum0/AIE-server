@@ -1,19 +1,34 @@
 import Order from "../models/Order.js";
+import Gig from "../models/Gig.js";
 
-// 1. Create a new order
 export const createOrder = async (req, res) => {
   try {
-    const { gigId, sellerId, price } = req.body;
+    // Destructure all required fields from the request body.
+    const {
+      gigId,
+      sellerId,
+      price,
+      clientName,
+      clientEmail,
+      serviceTitle,
+      serviceCategory, // optional: you can send it in the payload if available
+      message, // optional: may be empty or omitted
+    } = req.body;
 
-    // Ensure the user is logged in (buyer ID comes from authentication middleware)
+    // Get the buyer's ID from the authentication middleware
     const buyerId = req.user._id;
 
-    // Create the order
+    // Create a new order document including the extra fields.
     const order = new Order({
       gigId,
       buyerId,
       sellerId,
       price,
+      clientName,
+      clientEmail,
+      serviceTitle,
+      serviceCategory,
+      message,
       status: "pending",
     });
 
@@ -23,7 +38,6 @@ export const createOrder = async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 };
-
 // 2. Update order status (Only buyer or seller can change status)
 export const updateOrderStatus = async (req, res) => {
   try {
@@ -51,6 +65,23 @@ export const getUserOrders = async (req, res) => {
     const orders = await Order.find({
       $or: [{ buyerId: req.user._id }, { sellerId: req.user._id }],
     }).populate("gigId");
+
+    res.status(200).json(orders);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+export const getOrdersByFreelancer = async (req, res) => {
+  try {
+    const freelancerId = req.params.freelancerId;
+
+    // Find all gigs owned by this freelancer
+    const gigs = await Gig.find({ userId: freelancerId }).select("_id");
+    const gigIds = gigs.map(g => g._id);
+
+    // Find all orders where gigId is in the list
+    const orders = await Order.find({ gigId: { $in: gigIds } }).populate("gigId");
 
     res.status(200).json(orders);
   } catch (err) {
