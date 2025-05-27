@@ -14,7 +14,8 @@ const userSchema = new Schema(
       country: String
     },
     phone: { type: String },
-    status: { type: String, enum: ['Actif', 'Inactif', 'VIP'], default: 'Inactif' }
+    status: { type: String, enum: ['Actif', 'Inactif', 'VIP'], default: 'Inactif' },
+    image: { type: String, required: false, default: "" }
   },
   { timestamps: true }
 );
