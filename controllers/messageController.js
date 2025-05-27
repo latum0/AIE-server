@@ -4,16 +4,21 @@ import Message from "../models/Message.js";
 // POST /api/messages – Create a new message (or conversation)
 export const createMessage = async (req, res) => {
   try {
-    const { conversationId, text } = req.body;
+    const { conversationId, text, sender } = req.body;
     
     if (!conversationId || !text) {
       return res.status(400).json({ message: "conversationId and text are required" });
     }
     
-    // Use the authenticated user as the sender
+    // Use the authenticated user if available, otherwise fallback to sender provided in the request body.
+    const senderId = req.user ? req.user._id : sender;
+    if (!senderId) {
+      return res.status(400).json({ message: "Sender is required" });
+    }
+    
     const message = new Message({
       conversationId,
-      sender: req.user._id,
+      sender: senderId,
       text,
     });
     

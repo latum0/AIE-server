@@ -24,6 +24,7 @@ import adminRoutes from "./routes/adminRoutes.js";
 import reviewRoutes from "./routes/reviewRoutes.js";
 import uploadRoutes from './routes/uploadRoutes.js';
 
+import conversationRoutes from "./routes/conversationRoutes.js";
 // **********************************************
 // IMPORTANT: If you're using Cloudinary with CLOUDINARY_URL,
 // ensure that your .env file contains:
@@ -68,6 +69,7 @@ app.use("/api/invoices", invoiceRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/reviews", reviewRoutes);
+app.use("/api/conversations", conversationRoutes);
 
 const PORT = process.env.PORT || 5000;
 connectDB().then(() => {

@@ -15,7 +15,7 @@ const userSchema = new Schema(
     },
     phone: { type: String },
     status: { type: String, enum: ['Actif', 'Inactif', 'VIP'], default: 'Inactif' },
-    image: { type: String, required: false, default: "" }
+    image: { type: String, required: false, default: "https://static.vecteezy.com/system/resources/thumbnails/020/765/399/small/default-profile-account-unknown-icon-black-silhouette-free-vector.jpg" }
   },
   { timestamps: true }
 );

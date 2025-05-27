@@ -1,25 +1,11 @@
 // models/Message.js
-import mongoose from "mongoose";
-const { Schema, model } = mongoose;
-
-const messageSchema = new Schema(
+import mongoose from 'mongoose';
+const MessageSchema = new mongoose.Schema(
   {
-    conversationId: {
-      type: String,
-      required: true,
-      // This field groups messages into a single conversation.
-    },
-    sender: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      required: true,
-    },
-    text: {
-      type: String,
-      required: true,
-    },
+    conversationId: { type: mongoose.Schema.Types.ObjectId, ref: 'Conversation', required: true },
+    sender: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+    text: { type: String, required: true },
   },
-  { timestamps: true } // Automatically adds createdAt and updatedAt fields
+  { timestamps: true }
 );
-
-export default model("Message", messageSchema);
+export default mongoose.model('Message', MessageSchema);
